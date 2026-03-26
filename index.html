@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Quotex Vision Analyzer</title>
+<title>Quotex Vision AI</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -13,27 +13,11 @@
   --purple:#ce93d8;--orange:#ffb74d;--teal:#64ffda;
   --text:#eceff1;--muted:#37474f;--dim:#0d1525;
 }
-
-body{
-  background:var(--bg);color:var(--text);
-  font-family:'JetBrains Mono',monospace;
-  min-height:100vh;overflow-x:hidden;
-}
-
-/* Animated radar bg */
-body::before{
-  content:'';position:fixed;inset:0;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -20%,rgba(64,196,255,.04),transparent),
-    radial-gradient(ellipse 60% 40% at 80% 80%,rgba(0,230,118,.03),transparent),
-    repeating-linear-gradient(0deg,transparent,transparent 31px,rgba(64,196,255,.018) 31px,rgba(64,196,255,.018) 32px),
-    repeating-linear-gradient(90deg,transparent,transparent 31px,rgba(64,196,255,.018) 31px,rgba(64,196,255,.018) 32px);
-  pointer-events:none;z-index:0;
-}
-
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(64,196,255,.04),transparent),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(0,230,118,.03),transparent),repeating-linear-gradient(0deg,transparent,transparent 31px,rgba(64,196,255,.018) 31px,rgba(64,196,255,.018) 32px),repeating-linear-gradient(90deg,transparent,transparent 31px,rgba(64,196,255,.018) 31px,rgba(64,196,255,.018) 32px);pointer-events:none;z-index:0;}
 .wrap{max-width:520px;margin:0 auto;padding:16px 12px 100px;position:relative;z-index:1;}
 
-/* ── HEADER ── */
+/* HEADER */
 .hdr{margin-bottom:20px;}
 .logo-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
 .logo{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;letter-spacing:1px;}
@@ -44,14 +28,18 @@ body::before{
 @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,230,118,.5)}60%{box-shadow:0 0 0 8px transparent}}
 .tagline{font-size:10px;color:var(--muted);letter-spacing:1px;border-left:2px solid var(--teal);padding-left:10px;}
 
-/* ── HOW TO USE ── */
+/* NOTICE BOX */
+.notice{background:rgba(0,230,118,.05);border:1px solid rgba(0,230,118,.2);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:10px;color:var(--green);line-height:1.9;}
+.notice strong{color:var(--teal);display:block;margin-bottom:3px;font-size:11px;letter-spacing:1px;}
+
+/* HOW TO USE */
 .howto{background:rgba(64,196,255,.04);border:1px solid rgba(64,196,255,.15);border-radius:10px;padding:12px 14px;margin-bottom:16px;}
 .howto-title{font-size:9px;color:var(--blue);letter-spacing:2px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
 .steps{display:flex;flex-direction:column;gap:5px;}
 .step{display:flex;align-items:flex-start;gap:8px;font-size:10px;color:var(--muted);line-height:1.6;}
 .step-num{width:18px;height:18px;border-radius:50%;background:var(--dim);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--blue);flex-shrink:0;margin-top:1px;}
 
-/* ── SETTINGS ROW ── */
+/* SETTINGS */
 .settings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
 .setting-group{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
 .sg-label{font-size:8px;color:var(--muted);letter-spacing:2px;margin-bottom:8px;}
@@ -59,23 +47,15 @@ body::before{
 .sg-btn{padding:4px 10px;border-radius:4px;border:1px solid var(--border);background:transparent;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;cursor:pointer;color:var(--muted);transition:.2s;}
 .sg-btn.on{border-color:var(--teal);color:var(--teal);background:rgba(100,255,218,.06);}
 
-/* ── PAIR INPUT ── */
+/* PAIR */
 .pair-input-wrap{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:14px;}
 .pi-label{font-size:8px;color:var(--muted);letter-spacing:2px;margin-bottom:8px;}
 .pair-select{width:100%;background:var(--dim);border:1px solid var(--border);border-radius:6px;padding:8px 10px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;outline:none;}
 .pair-select option{background:var(--card);}
 
-/* ── UPLOAD ZONE ── */
-.upload-zone{
-  border:2px dashed var(--border);border-radius:14px;
-  padding:30px 20px;text-align:center;margin-bottom:14px;
-  cursor:pointer;transition:all .3s;position:relative;overflow:hidden;
-  background:var(--card);
-}
-.upload-zone:hover,.upload-zone.drag{
-  border-color:var(--teal);background:rgba(100,255,218,.04);
-  box-shadow:0 0 30px rgba(100,255,218,.08);
-}
+/* UPLOAD */
+.upload-zone{border:2px dashed var(--border);border-radius:14px;padding:30px 20px;text-align:center;margin-bottom:14px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;background:var(--card);}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--teal);background:rgba(100,255,218,.04);box-shadow:0 0 30px rgba(100,255,218,.08);}
 .upload-zone.has-img{border-style:solid;border-color:var(--green);padding:0;}
 .uz-icon{font-size:42px;margin-bottom:10px;display:block;}
 .uz-title{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--teal);margin-bottom:6px;}
@@ -83,34 +63,20 @@ body::before{
 .uz-formats{margin-top:8px;font-size:9px;color:var(--muted);opacity:.6;}
 #file-input{display:none;}
 #preview-img{width:100%;border-radius:12px;display:none;max-height:280px;object-fit:contain;}
-.img-overlay{
-  display:none;position:absolute;inset:0;background:rgba(2,4,10,.85);
-  border-radius:12px;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-}
+.img-overlay{display:none;position:absolute;inset:0;background:rgba(2,4,10,.85);border-radius:12px;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
 .upload-zone.has-img:hover .img-overlay{display:flex;}
 .overlay-icon{font-size:28px;}
 .overlay-text{font-size:10px;color:var(--teal);letter-spacing:2px;}
 
-/* ── ANALYZE BTN ── */
-.abtn{
-  width:100%;padding:18px;border-radius:12px;
-  border:1px solid var(--teal);
-  background:linear-gradient(135deg,rgba(100,255,218,.1),rgba(0,230,118,.06));
-  cursor:pointer;font-family:'Orbitron',monospace;
-  font-size:15px;font-weight:700;letter-spacing:2px;color:var(--teal);
-  transition:all .25s;margin-bottom:14px;position:relative;overflow:hidden;
-}
-.abtn::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(100,255,218,.2),rgba(0,230,118,.1));
-  opacity:0;transition:.25s;
-}
+/* ANALYZE BTN */
+.abtn{width:100%;padding:18px;border-radius:12px;border:1px solid var(--teal);background:linear-gradient(135deg,rgba(100,255,218,.1),rgba(0,230,118,.06));cursor:pointer;font-family:'Orbitron',monospace;font-size:15px;font-weight:700;letter-spacing:2px;color:var(--teal);transition:all .25s;margin-bottom:14px;position:relative;overflow:hidden;}
+.abtn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(100,255,218,.2),rgba(0,230,118,.1));opacity:0;transition:.25s;}
 .abtn:hover::after{opacity:1;}
 .abtn:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(100,255,218,.2),0 8px 30px rgba(0,0,0,.5);}
 .abtn:disabled{opacity:.2;cursor:not-allowed;transform:none;box-shadow:none;}
 .abtn-sub{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:400;letter-spacing:0;opacity:.5;margin-top:4px;}
 
-/* ── LOADING ── */
+/* LOADING */
 .lw{display:none;padding:32px 0;text-align:center;}
 .lw.on{display:block;}
 .radar{width:60px;height:60px;margin:0 auto 18px;position:relative;}
@@ -127,7 +93,7 @@ body::before{
 .lstep.active{color:var(--text);background:rgba(100,255,218,.05);}
 .lstep.done{color:var(--teal);}
 
-/* ── RESULT ── */
+/* RESULT */
 .res{display:none;}
 .res.on{display:block;animation:fadeup .5s cubic-bezier(.16,1,.3,1);}
 @keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -139,7 +105,6 @@ body::before{
 .sigbox.put{border-color:rgba(255,23,68,.5);background:linear-gradient(160deg,rgba(255,23,68,.07),rgba(255,23,68,.02));}
 .sigbox.put::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(255,23,68,.1),transparent 65%);pointer-events:none;}
 .sigbox.wait{border-color:rgba(255,214,0,.4);background:linear-gradient(160deg,rgba(255,214,0,.06),rgba(255,214,0,.01));}
-
 .sig-icon{font-size:56px;display:block;margin-bottom:6px;animation:iconpop .6s cubic-bezier(.34,1.56,.64,1);}
 @keyframes iconpop{from{transform:scale(0.3) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
 .sig-word{font-family:'Orbitron',monospace;font-size:48px;font-weight:900;line-height:1;letter-spacing:3px;margin-bottom:8px;}
@@ -148,7 +113,7 @@ body::before{
 .sigbox.wait .sig-word{color:var(--yellow);}
 .sig-sub{font-size:14px;font-weight:700;opacity:.75;margin-bottom:18px;letter-spacing:.5px;}
 
-/* Prob bar */
+/* Prob */
 .prob{background:rgba(0,0,0,.6);border-radius:10px;padding:14px;margin-bottom:12px;}
 .prob-label{font-size:8px;color:var(--muted);letter-spacing:3px;margin-bottom:10px;}
 .prob-bar{height:12px;background:rgba(255,255,255,.05);border-radius:6px;overflow:hidden;margin-bottom:8px;}
@@ -174,7 +139,7 @@ body::before{
 .sigbox.call .timer-num{color:var(--green);}
 .sigbox.put .timer-num{color:var(--red);}
 
-/* Expired overlay */
+/* Expired */
 .expired{display:none;position:absolute;inset:0;background:rgba(2,4,10,.95);border-radius:16px;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:10;}
 .expired.on{display:flex;}
 .exp-icon{font-size:40px;}
@@ -185,26 +150,18 @@ body::before{
 .section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;}
 .section-title{font-size:8px;color:var(--muted);letter-spacing:3px;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-weight:700;}
 .section-title::after{content:'';flex:1;height:1px;background:var(--border);}
-
-/* Chart reading items */
 .reading-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03);}
 .reading-item:last-child{border:none;}
 .ri-icon{font-size:14px;flex-shrink:0;margin-top:1px;}
 .ri-label{font-size:9px;color:var(--muted);flex:1;min-width:80px;}
 .ri-val{font-size:11px;font-weight:700;flex:2;text-align:right;line-height:1.5;}
 .g{color:var(--green);}.r{color:var(--red);}.y{color:var(--yellow);}.b{color:var(--blue);}.t{color:var(--teal);}
-
-/* AI Analysis text */
 .ai-text{font-size:12px;line-height:2.1;color:var(--text);opacity:.9;}
 .ai-text strong{color:var(--teal);}
-
-/* Entry box */
 .entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;}
 .eg-item{background:var(--dim);border-radius:8px;padding:10px;text-align:center;}
 .eg-label{font-size:8px;color:var(--muted);letter-spacing:1px;margin-bottom:4px;}
 .eg-val{font-size:12px;font-weight:700;color:var(--blue);}
-
-/* Action */
 .action{border-radius:12px;padding:16px;text-align:center;margin-bottom:10px;border:2px solid;}
 .action.call{border-color:var(--green);background:rgba(0,230,118,.07);}
 .action.put{border-color:var(--red);background:rgba(255,23,68,.07);}
@@ -214,15 +171,9 @@ body::before{
 .action.put .action-main{color:var(--red);}
 .action.wait .action-main{color:var(--yellow);}
 .action-sub{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.8;}
-
-/* Risk warning */
 .risk-box{background:rgba(255,183,77,.04);border:1px solid rgba(255,183,77,.15);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:10px;color:#ff8f00;line-height:2;}
 .risk-box strong{color:var(--orange);display:block;margin-bottom:4px;font-size:11px;}
-
-/* Warning */
 .warn{background:rgba(255,214,0,.03);border:1px solid rgba(255,214,0,.1);border-radius:8px;padding:12px;font-size:10px;color:var(--muted);line-height:1.9;text-align:center;}
-
-/* History */
 .hist{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px;display:none;}
 .hist-title{font-size:8px;color:var(--muted);letter-spacing:3px;margin-bottom:12px;}
 .hi{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:10px;}
@@ -233,10 +184,6 @@ body::before{
 .hi-sig.wait{color:var(--yellow);}
 .hi-conf{color:var(--text);}
 .hi-time{color:var(--muted);font-size:9px;}
-
-/* No image state */
-.no-img-msg{display:none;text-align:center;padding:20px;color:var(--muted);font-size:11px;}
-.no-img-msg.on{display:block;}
 </style>
 </head>
 <body>
@@ -245,21 +192,25 @@ body::before{
   <!-- HEADER -->
   <div class="hdr">
     <div class="logo-row">
-      <div class="logo">
-        <span class="v">VISION</span> <span class="a">AI</span>
-      </div>
-      <div class="badge"><span class="badge-dot"></span>CHART READER</div>
+      <div class="logo"><span class="v">VISION</span> <span class="a">AI</span> <span style="font-size:14px;color:var(--orange);">v2</span></div>
+      <div class="badge"><span class="badge-dot"></span>LIVE SIGNALS</div>
     </div>
     <div class="tagline">Quotex screenshot → Deep AI Analysis → Clear Signal</div>
+  </div>
+
+  <!-- IMPROVEMENT NOTICE -->
+  <div class="notice">
+    <strong>✅ v2 UPDATE — BETTER SIGNALS</strong>
+    Ab AI zyada CALL/PUT signals dega. WAIT sirf tabhi aayega jab chart genuinely flat ho. Har screenshot par clear direction milegi. 🎯
   </div>
 
   <!-- HOW TO USE -->
   <div class="howto">
     <div class="howto-title">📱 KAISE USE KAREIN</div>
     <div class="steps">
-      <div class="step"><div class="step-num">1</div><span>Quotex app/website kholo, apna chart set karo (1M ya 5M timeframe)</span></div>
-      <div class="step"><div class="step-num">2</div><span>Chart ka <strong style="color:var(--teal)">screenshot</strong> lo — poora chart visible hona chahiye with candles</span></div>
-      <div class="step"><div class="step-num">3</div><span>Neeche pair, timeframe aur duration select karo</span></div>
+      <div class="step"><div class="step-num">1</div><span>Quotex chart set karo — 1M ya 5M timeframe best hai</span></div>
+      <div class="step"><div class="step-num">2</div><span>Chart ka <strong style="color:var(--teal)">full screenshot</strong> lo — candles clearly visible honi chahiyen</span></div>
+      <div class="step"><div class="step-num">3</div><span>Pair, timeframe aur duration select karo</span></div>
       <div class="step"><div class="step-num">4</div><span>Screenshot upload karo aur <strong style="color:var(--green)">ANALYZE</strong> dabao</span></div>
     </div>
   </div>
@@ -284,55 +235,39 @@ body::before{
     </div>
   </div>
 
-  <!-- PAIR SELECT -->
+  <!-- PAIR -->
   <div class="pair-input-wrap">
     <div class="pi-label">TRADING PAIR / ASSET</div>
     <select class="pair-select" id="pair-select">
       <optgroup label="💱 FOREX">
-        <option>EUR/USD OTC</option>
-        <option>GBP/USD OTC</option>
-        <option>EUR/JPY OTC</option>
-        <option>USD/JPY OTC</option>
-        <option>GBP/JPY OTC</option>
-        <option>AUD/USD OTC</option>
-        <option>EUR/GBP OTC</option>
-        <option>USD/CAD OTC</option>
-        <option>USD/CHF OTC</option>
-        <option>NZD/USD OTC</option>
+        <option>EUR/USD OTC</option><option>GBP/USD OTC</option><option>EUR/JPY OTC</option>
+        <option>USD/JPY OTC</option><option>GBP/JPY OTC</option><option>AUD/USD OTC</option>
+        <option>EUR/GBP OTC</option><option>USD/CAD OTC</option><option>USD/CHF OTC</option><option>NZD/USD OTC</option>
       </optgroup>
       <optgroup label="₿ CRYPTO">
-        <option>BTC/USD</option>
-        <option>ETH/USD</option>
-        <option>BNB/USD</option>
-        <option>SOL/USD</option>
-        <option>XRP/USD</option>
+        <option>BTC/USD</option><option>ETH/USD</option><option>BNB/USD</option><option>SOL/USD</option><option>XRP/USD</option>
       </optgroup>
       <optgroup label="🥇 COMMODITIES">
-        <option>Gold OTC</option>
-        <option>Silver OTC</option>
-        <option>Oil OTC</option>
+        <option>Gold OTC</option><option>Silver OTC</option><option>Oil OTC</option>
       </optgroup>
     </select>
   </div>
 
-  <!-- UPLOAD ZONE -->
+  <!-- UPLOAD -->
   <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="onDrag(event,true)" ondragleave="onDrag(event,false)" ondrop="onDrop(event)">
     <span class="uz-icon">📸</span>
     <div class="uz-title">CHART SCREENSHOT UPLOAD KARO</div>
     <div class="uz-sub">Quotex ka live chart screenshot yahan drop karo<br>ya click karke select karo</div>
-    <div class="uz-formats">PNG · JPG · WEBP · GIF — max 10MB</div>
+    <div class="uz-formats">PNG · JPG · WEBP — max 10MB</div>
     <img id="preview-img" alt="Chart preview"/>
-    <div class="img-overlay">
-      <span class="overlay-icon">🔄</span>
-      <span class="overlay-text">CHANGE IMAGE</span>
-    </div>
+    <div class="img-overlay"><span class="overlay-icon">🔄</span><span class="overlay-text">CHANGE IMAGE</span></div>
   </div>
   <input type="file" id="file-input" accept="image/*" onchange="handleFile(this.files[0])">
 
-  <!-- ANALYZE BUTTON -->
+  <!-- ANALYZE BTN -->
   <button class="abtn" id="abtn" onclick="analyze()" disabled>
     🔬 AI SE CHART ANALYZE KARO
-    <span class="abtn-sub">Vision AI → Candle patterns → Trend → Tournament signal</span>
+    <span class="abtn-sub">Vision AI → Candles → Trend → Clear CALL/PUT Signal</span>
   </button>
 
   <!-- LOADING -->
@@ -345,14 +280,12 @@ body::before{
       <div class="lstep" id="ls3">📈 Trend direction analyze ho raha hai...</div>
       <div class="lstep" id="ls4">🎯 Support & Resistance levels dhundhe ja rahe hain...</div>
       <div class="lstep" id="ls5">📊 RSI, MACD, momentum assess ho raha hai...</div>
-      <div class="lstep" id="ls6">🧠 AI final signal generate kar raha hai...</div>
+      <div class="lstep" id="ls6">🧠 AI final CALL/PUT signal generate kar raha hai...</div>
     </div>
   </div>
 
   <!-- RESULTS -->
   <div class="res" id="res">
-
-    <!-- Signal Box -->
     <div class="sigbox" id="sigbox">
       <div class="expired" id="expired">
         <div class="exp-icon">⏰</div>
@@ -375,37 +308,26 @@ body::before{
       </div>
     </div>
 
-    <!-- Chart Reading -->
     <div class="section">
       <div class="section-title">👁️ CHART SE JO DIKH RAHA HAI</div>
       <div id="chart-readings"></div>
     </div>
 
-    <!-- AI Analysis -->
     <div class="section">
       <div class="section-title" style="color:var(--teal);">🧠 AI DEEP ANALYSIS</div>
       <div class="ai-text" id="ai-analysis">—</div>
     </div>
 
-    <!-- Entry Details -->
     <div class="entry-grid">
-      <div class="eg-item">
-        <div class="eg-label">ENTRY TIMING</div>
-        <div class="eg-val" id="entry-time">—</div>
-      </div>
-      <div class="eg-item">
-        <div class="eg-label">CONFIDENCE</div>
-        <div class="eg-val" id="confidence-val">—</div>
-      </div>
+      <div class="eg-item"><div class="eg-label">ENTRY TIMING</div><div class="eg-val" id="entry-time">—</div></div>
+      <div class="eg-item"><div class="eg-label">CONFIDENCE</div><div class="eg-val" id="confidence-val">—</div></div>
     </div>
 
-    <!-- Risk -->
     <div class="risk-box" id="risk-box">
       <strong>🏆 TOURNAMENT STRATEGY</strong>
       <span id="risk-text">—</span>
     </div>
 
-    <!-- Action -->
     <div class="action" id="action-box">
       <div class="action-main" id="action-main">—</div>
       <div class="action-sub" id="action-sub">—</div>
@@ -430,315 +352,247 @@ body::before{
 let tf='1m', dur=180, imgBase64=null, imgType=null;
 let timerInterval=null, tradeActive=false, histList=[];
 
-// Options
-function setOpt(el, type, val){
-  const btns=el.parentElement.querySelectorAll('.sg-btn');
-  btns.forEach(b=>b.classList.remove('on'));
+function setOpt(el,type,val){
+  el.parentElement.querySelectorAll('.sg-btn').forEach(b=>b.classList.remove('on'));
   el.classList.add('on');
-  if(type==='tf') tf=val;
-  else dur=parseInt(val);
+  if(type==='tf') tf=val; else dur=parseInt(val);
 }
+function onDrag(e,active){e.preventDefault();document.getElementById('upload-zone').classList.toggle('drag',active);}
+function onDrop(e){e.preventDefault();document.getElementById('upload-zone').classList.remove('drag');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))handleFile(f);}
 
-// Drag & Drop
-function onDrag(e, active){
-  e.preventDefault();
-  document.getElementById('upload-zone').classList.toggle('drag', active);
-}
-function onDrop(e){
-  e.preventDefault();
-  document.getElementById('upload-zone').classList.remove('drag');
-  const f=e.dataTransfer.files[0];
-  if(f && f.type.startsWith('image/')) handleFile(f);
-}
-
-// File Handler
 function handleFile(file){
-  if(!file || !file.type.startsWith('image/')) return;
-  if(file.size > 10*1024*1024){ alert('Image 10MB se chhoti honi chahiye'); return; }
+  if(!file||!file.type.startsWith('image/'))return;
+  if(file.size>10*1024*1024){alert('Image 10MB se chhoti honi chahiye');return;}
   imgType=file.type;
   const reader=new FileReader();
   reader.onload=(e)=>{
     const result=e.target.result;
     imgBase64=result.split(',')[1];
     const img=document.getElementById('preview-img');
-    img.src=result;
-    img.style.display='block';
+    img.src=result;img.style.display='block';
     const uz=document.getElementById('upload-zone');
     uz.classList.add('has-img');
-    // Hide text
     uz.querySelectorAll('.uz-icon,.uz-title,.uz-sub,.uz-formats').forEach(el=>el.style.display='none');
     document.getElementById('abtn').disabled=false;
   };
   reader.readAsDataURL(file);
 }
 
-// Loading animation
 function animateSteps(){
   const ids=['ls1','ls2','ls3','ls4','ls5','ls6'];
-  ids.forEach(id=>{ const e=document.getElementById(id); if(e) e.className='lstep'; });
+  ids.forEach(id=>{const e=document.getElementById(id);if(e)e.className='lstep';});
   let i=0;
   const iv=setInterval(()=>{
-    if(i>0){ const p=document.getElementById(ids[i-1]); if(p) p.className='lstep done'; }
-    if(i<ids.length){ const c=document.getElementById(ids[i]); if(c) c.className='lstep active'; }
-    i++;
-    if(i>ids.length) clearInterval(iv);
-  }, 600);
+    if(i>0){const p=document.getElementById(ids[i-1]);if(p)p.className='lstep done';}
+    if(i<ids.length){const c=document.getElementById(ids[i]);if(c)c.className='lstep active';}
+    i++;if(i>ids.length)clearInterval(iv);
+  },600);
 }
 
-// ===== MAIN ANALYZE =====
 async function analyze(){
-  if(!imgBase64){ alert('Pehle screenshot upload karo!'); return; }
-  if(tradeActive) return;
-
+  if(!imgBase64){alert('Pehle screenshot upload karo!');return;}
+  if(tradeActive)return;
   const btn=document.getElementById('abtn');
   btn.disabled=true;
   document.getElementById('lw').classList.add('on');
   document.getElementById('res').classList.remove('on');
   clearInterval(timerInterval);
   animateSteps();
-
   const pair=document.getElementById('pair-select').value;
 
-  const prompt=`Tu ek expert binary options trader aur technical analyst hai jo Quotex platform par trade karta hai. Tujhe ek Quotex chart ka screenshot diya gaya hai.
+  // ===== IMPROVED PROMPT — Forces CALL/PUT, minimizes WAIT =====
+  const prompt=`You are an expert binary options trader and technical chart analyst specializing in Quotex platform. You have been given a Quotex chart screenshot to analyze.
 
-TASK: Is chart ko deeply analyze kar aur ek clear, actionable binary options signal do.
+CRITICAL RULE: You MUST give CALL or PUT signal in 90% of cases. WAIT is only allowed if the last 5 candles are ALL the same size with NO clear direction AND no trend whatsoever. If there is ANY slight trend or momentum, give CALL or PUT.
 
 Chart Details:
 - Pair: ${pair}
 - Timeframe: ${tf}
 - Trade Duration: ${dur} seconds
 
-IS CHART MEIN YEH SAB ANALYZE KAR:
+ANALYSIS STEPS:
+1. CANDLE DIRECTION: Look at the last 5-10 candles. Are they mostly green (bullish) or red (bearish)?
+2. TREND: Is price making higher highs (CALL) or lower lows (PUT)?
+3. LAST CANDLE: What is the last candle doing — closing up or down?
+4. MOMENTUM: Which direction is price moving right now?
+5. ANY visible indicator (RSI, MACD, MA) — does it support CALL or PUT?
 
-1. CANDLE PATTERNS: Last 5-10 candles ka direction (green/red), koi special pattern hai (Engulfing, Hammer, Doji, Marubozu, etc.)
-2. TREND DIRECTION: Overall trend kya hai — uptrend (higher highs), downtrend (lower lows), ya sideways?
-3. MOMENTUM: Last few candles ka momentum kahan ja raha hai?
-4. SUPPORT & RESISTANCE: Visible support/resistance levels kahan hain? Price kahan hai unke relative?
-5. INDICATORS: Agar chart mein koi indicators visible hain (RSI, MACD, Bollinger, Moving averages) toh unka analysis karo
-6. VOLUME: Agar visible hai toh volume analysis
-7. ENTRY POINT: Exactly kab enter karna chahiye?
+SIGNAL DECISION RULES:
+- If 3+ of the above factors point UP → CALL (probability 65-82%)
+- If 3+ of the above factors point DOWN → PUT (probability 65-82%)
+- WAIT ONLY if the chart is completely flat/ranging with zero trend evidence
 
-SIGNAL RULES:
-- CALL: Agar strong bullish evidence hai (uptrend + bullish pattern + momentum up)
-- PUT: Agar strong bearish evidence hai (downtrend + bearish pattern + momentum down)  
-- WAIT: Sirf tab jab market genuinely sideways/confusing ho — lekin agar koi bhi clear direction ho toh CALL ya PUT do
-- Probability 60% se 88% ke beech honi chahiye — realistic rakho
+IMPORTANT: Be decisive. Traders need clear signals. "WAIT" kills opportunities. If you see any pattern or trend, commit to CALL or PUT.
 
-RESPONSE FORMAT — Sirf valid JSON do, koi extra text nahi:
+Respond ONLY with valid JSON, no extra text:
 {
   "signal": "CALL" or "PUT" or "WAIT",
-  "probability": 65,
+  "probability": 68,
   "confidence": "HIGH" or "MEDIUM" or "LOW",
-  "trend": "Chart mein jo trend dikh raha hai",
-  "pattern": "Jo candle pattern nazar aa raha hai",
-  "momentum": "Momentum direction aur strength",
-  "support_resistance": "S/R levels ka analysis",
-  "indicators_visible": "Jo indicators dikh rahe hain unka analysis, ya 'Not visible'",
-  "entry": "Exactly kab enter karo",
-  "analysis": "Urdu mein 4-5 lines mein poori analysis — kyon yeh signal diya, chart mein kya dikh raha hai, kis cheez ne decision kiya",
-  "risk": "Tournament strategy — kitna amount lagao, kya dhyan rakho",
-  "key_levels": "Key price levels jo chart mein visible hain"
+  "trend": "Describe the visible trend",
+  "pattern": "Candle pattern you see",
+  "momentum": "Momentum direction and strength",
+  "support_resistance": "S/R level analysis",
+  "indicators_visible": "Any indicators on chart and their reading, or 'Not visible'",
+  "entry": "When exactly to enter",
+  "analysis": "4-5 lines in Urdu explaining WHY this signal — what you see in the chart, which candles decided it, what trend is forming",
+  "risk": "Tournament strategy in Urdu — how much to trade, what to watch",
+  "key_levels": "Key price levels visible on chart"
 }`;
 
   try{
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        messages: [{
-          role: 'user',
-          content: [
-            {
-              type: 'image',
-              source: {
-                type: 'base64',
-                media_type: imgType,
-                data: imgBase64
-              }
-            },
-            {
-              type: 'text',
-              text: prompt
-            }
+    const response=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{
+          role:'user',
+          content:[
+            {type:'image',source:{type:'base64',media_type:imgType,data:imgBase64}},
+            {type:'text',text:prompt}
           ]
         }]
       })
     });
-
-    const data = await response.json();
-    const raw = data.content.map(x => x.text || '').join('');
-    
+    const data=await response.json();
+    const raw=data.content.map(x=>x.text||'').join('');
     let ai;
     try{
-      const match = raw.match(/\{[\s\S]*\}/);
-      if(!match) throw new Error('no json');
-      ai = JSON.parse(match[0]);
-    } catch(e){
-      // Parse whatever we can from raw text
-      ai = {
-        signal: raw.includes('CALL') ? 'CALL' : raw.includes('PUT') ? 'PUT' : 'WAIT',
-        probability: 65,
-        confidence: 'MEDIUM',
-        trend: 'Analysis complete',
-        pattern: 'Candle pattern detected',
-        momentum: 'Analyzing...',
-        support_resistance: 'Levels identified',
-        indicators_visible: 'Chart analyzed',
-        entry: 'Aglay candle ke open par',
-        analysis: raw.slice(0, 400),
-        risk: 'Standard amount lagao',
-        key_levels: 'Chart se visible'
+      const match=raw.match(/\{[\s\S]*\}/);
+      if(!match)throw new Error('no json');
+      ai=JSON.parse(match[0]);
+    }catch(e){
+      ai={
+        signal:raw.includes('CALL')?'CALL':raw.includes('PUT')?'PUT':'WAIT',
+        probability:65,confidence:'MEDIUM',
+        trend:'Analysis complete',pattern:'Pattern detected',
+        momentum:'Analyzing...',support_resistance:'Levels identified',
+        indicators_visible:'Chart analyzed',entry:'Aglay candle ke open par',
+        analysis:raw.slice(0,400),risk:'Standard amount lagao',key_levels:'Chart se visible'
       };
     }
-
-    showResult(ai, pair);
-  } catch(err){
+    showResult(ai,pair);
+  }catch(err){
     console.error(err);
-    // Fallback
     showResult({
-      signal: 'WAIT',
-      probability: 55,
-      confidence: 'LOW',
-      trend: 'Analysis incomplete',
-      pattern: '—',
-      momentum: '—',
-      support_resistance: '—',
-      indicators_visible: '—',
-      entry: '—',
-      analysis: 'API se connection nahi hua. Internet check karo aur dobara try karo.',
-      risk: 'Abhi trade mat karo',
-      key_levels: '—'
-    }, pair);
-    btn.disabled = false;
-  } finally {
+      signal:'WAIT',probability:55,confidence:'LOW',
+      trend:'—',pattern:'—',momentum:'—',support_resistance:'—',
+      indicators_visible:'—',entry:'—',
+      analysis:'API se connection nahi hua. Internet check karo aur dobara try karo.',
+      risk:'Abhi trade mat karo',key_levels:'—'
+    },pair);
+    btn.disabled=false;
+  }finally{
     document.getElementById('lw').classList.remove('on');
   }
 }
 
-// ===== SHOW RESULT =====
-function showResult(ai, pair){
-  const sig = (ai.signal || 'WAIT').toUpperCase();
-  const prob = Math.max(55, Math.min(90, parseInt(ai.probability) || 65));
-  const conf = (ai.confidence || 'MEDIUM').toUpperCase();
-  const isActive = sig === 'CALL' || sig === 'PUT';
+function showResult(ai,pair){
+  const sig=(ai.signal||'WAIT').toUpperCase();
+  const prob=Math.max(55,Math.min(90,parseInt(ai.probability)||65));
+  const conf=(ai.confidence||'MEDIUM').toUpperCase();
+  const isActive=sig==='CALL'||sig==='PUT';
 
-  // Sigbox
-  const box = document.getElementById('sigbox');
-  box.className = 'sigbox ' + (sig==='CALL'?'call':sig==='PUT'?'put':'wait');
+  const box=document.getElementById('sigbox');
+  box.className='sigbox '+(sig==='CALL'?'call':sig==='PUT'?'put':'wait');
   document.getElementById('expired').classList.remove('on');
-  document.getElementById('sig-icon').textContent = sig==='CALL'?'📈':sig==='PUT'?'📉':'⏸️';
-  document.getElementById('sig-word').textContent = sig;
-  document.getElementById('sig-sub').textContent =
-    sig==='CALL' ? '🟢 Market UPAR jayegi — CALL karo' :
-    sig==='PUT'  ? '🔴 Market NEECHE jayegi — PUT karo' :
-    '⏸️ Abhi wait karo — direction unclear';
+  document.getElementById('sig-icon').textContent=sig==='CALL'?'📈':sig==='PUT'?'📉':'⏸️';
+  document.getElementById('sig-word').textContent=sig;
+  document.getElementById('sig-sub').textContent=
+    sig==='CALL'?'🟢 Market UPAR jayegi — CALL karo':
+    sig==='PUT'?'🔴 Market NEECHE jayegi — PUT karo':
+    '⏸️ Chart flat hai — 1-2 candle aur dekho';
 
-  setTimeout(()=>{ document.getElementById('prob-fill').style.width = prob+'%'; }, 200);
-  document.getElementById('prob-num').textContent = prob+'%';
-  document.getElementById('prob-note').textContent =
-    conf==='HIGH' ? `HIGH confidence — AI ne chart mein clear ${sig} signal dekha` :
-    conf==='MEDIUM' ? `MEDIUM confidence — ${prob}% probability. Decent setup.` :
-    `LOW-MEDIUM confidence — ${prob}%. Chhoti amount se trade karo.`;
+  setTimeout(()=>{document.getElementById('prob-fill').style.width=prob+'%';},200);
+  document.getElementById('prob-num').textContent=prob+'%';
+  document.getElementById('prob-note').textContent=
+    conf==='HIGH'?`HIGH confidence — Strong ${sig} setup`:
+    conf==='MEDIUM'?`MEDIUM confidence — ${prob}% probability. Good setup.`:
+    `LOW confidence — ${prob}%. Chhoti amount lagao.`;
 
-  // Chart readings
-  const readings = [
-    { i:'📊', l:'Trend',       v: ai.trend || '—',             c: (ai.trend||'').toLowerCase().includes('up')?'g':(ai.trend||'').toLowerCase().includes('down')?'r':'y' },
-    { i:'🕯️', l:'Candle Pattern', v: ai.pattern || '—',        c: sig==='CALL'?'g':sig==='PUT'?'r':'y' },
-    { i:'💨', l:'Momentum',    v: ai.momentum || '—',           c: (ai.momentum||'').toLowerCase().includes('up')||((ai.momentum||'').toLowerCase().includes('bull'))?'g':(ai.momentum||'').toLowerCase().includes('down')||(ai.momentum||'').toLowerCase().includes('bear')?'r':'y' },
-    { i:'🎯', l:'S/R Levels',  v: ai.support_resistance || '—', c: 'b' },
-    { i:'📉', l:'Indicators',  v: ai.indicators_visible || '—', c: sig==='CALL'?'g':sig==='PUT'?'r':'y' },
-    { i:'🔑', l:'Key Levels',  v: ai.key_levels || '—',         c: 't' },
+  const readings=[
+    {i:'📊',l:'Trend',v:ai.trend||'—',c:(ai.trend||'').toLowerCase().includes('up')?'g':(ai.trend||'').toLowerCase().includes('down')?'r':'y'},
+    {i:'🕯️',l:'Candle Pattern',v:ai.pattern||'—',c:sig==='CALL'?'g':sig==='PUT'?'r':'y'},
+    {i:'💨',l:'Momentum',v:ai.momentum||'—',c:(ai.momentum||'').toLowerCase().match(/up|bull|strong/)?'g':(ai.momentum||'').toLowerCase().match(/down|bear/)?'r':'y'},
+    {i:'🎯',l:'S/R Levels',v:ai.support_resistance||'—',c:'b'},
+    {i:'📉',l:'Indicators',v:ai.indicators_visible||'—',c:sig==='CALL'?'g':sig==='PUT'?'r':'y'},
+    {i:'🔑',l:'Key Levels',v:ai.key_levels||'—',c:'t'},
   ];
-  document.getElementById('chart-readings').innerHTML = readings.map(r=>`
+  document.getElementById('chart-readings').innerHTML=readings.map(r=>`
     <div class="reading-item">
       <span class="ri-icon">${r.i}</span>
       <span class="ri-label">${r.l}</span>
       <span class="ri-val ${r.c}">${r.v}</span>
     </div>`).join('');
 
-  // AI Analysis
-  document.getElementById('ai-analysis').innerHTML = (ai.analysis || '—').replace(/\n/g,'<br>');
+  document.getElementById('ai-analysis').innerHTML=(ai.analysis||'—').replace(/\n/g,'<br>');
+  document.getElementById('entry-time').textContent=ai.entry||'Aglay candle';
+  const cv=document.getElementById('confidence-val');
+  cv.textContent=conf;
+  cv.style.color=conf==='HIGH'?'var(--green)':conf==='LOW'?'var(--red)':'var(--yellow)';
 
-  // Entry details
-  document.getElementById('entry-time').textContent = ai.entry || 'Aglay candle';
-  document.getElementById('confidence-val').textContent = conf;
-  document.getElementById('confidence-val').style.color = conf==='HIGH'?'var(--green)':conf==='LOW'?'var(--red)':'var(--yellow)';
+  document.getElementById('risk-text').textContent=ai.risk||
+    (sig==='WAIT'?'Chart flat hai. Balance save karo.':
+     conf==='HIGH'?'Strong signal — max 12-15% consider kar sakte ho.':
+     'Standard 8-10% lagao. Stop karo agar 2 consecutive loss hon.');
 
-  // Risk / Tournament tip
-  document.getElementById('risk-text').textContent = ai.risk ||
-    (sig==='WAIT' ? 'Market unclear hai. Balance save karo — galat trade se bachna jeetne ke barabar hai.' :
-     conf==='HIGH' ? 'Strong signal. Thoda zyada amount consider kar sakte ho (max 12-15%). MTF confirm karo.' :
-     'Standard amount lagao (8-10%). Stop karo agar next 2 trades lose hon.');
-
-  // Action
   const ab=document.getElementById('action-box');
-  const am=document.getElementById('action-main');
-  const as=document.getElementById('action-sub');
   if(sig==='CALL'){
     ab.className='action call';
-    am.textContent='✅ CALL / BUY → PRICE UPAR JAYEGA';
-    as.textContent=`${pair} · ${tf} chart · ${dur}s trade · Entry: ${ai.entry||'Now'}`;
+    document.getElementById('action-main').textContent='✅ CALL / BUY → PRICE UPAR JAYEGA';
+    document.getElementById('action-sub').textContent=`${pair} · ${tf} chart · ${dur}s trade · Entry: ${ai.entry||'Now'}`;
   }else if(sig==='PUT'){
     ab.className='action put';
-    am.textContent='❌ PUT / SELL → PRICE NEECHE JAYEGA';
-    as.textContent=`${pair} · ${tf} chart · ${dur}s trade · Entry: ${ai.entry||'Now'}`;
+    document.getElementById('action-main').textContent='❌ PUT / SELL → PRICE NEECHE JAYEGA';
+    document.getElementById('action-sub').textContent=`${pair} · ${tf} chart · ${dur}s trade · Entry: ${ai.entry||'Now'}`;
   }else{
     ab.className='action wait';
-    am.textContent='⏸️ WAIT — Clear Direction Nahi';
-    as.textContent='1-2 candle aur dekho. Phir dobara screenshot lo aur analyze karo.';
+    document.getElementById('action-main').textContent='⏸️ WAIT — Chart Bilkul Flat Hai';
+    document.getElementById('action-sub').textContent='1-2 candle aur wait karo phir dobara analyze karo.';
   }
 
   document.getElementById('res').classList.add('on');
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0,behavior:'smooth'});
 
-  if(isActive){ tradeActive=true; startTimer(dur); }
+  if(isActive){tradeActive=true;startTimer(dur);}
   else{
-    document.getElementById('timer-num').textContent = '—';
-    document.getElementById('timer-fill').style.width = '0%';
-    setTimeout(()=>{ document.getElementById('abtn').disabled=false; }, 500);
+    document.getElementById('timer-num').textContent='—';
+    document.getElementById('timer-fill').style.width='0%';
+    setTimeout(()=>{document.getElementById('abtn').disabled=false;},500);
     tradeActive=false;
   }
 
-  // History
-  histList.unshift({
-    pair, tf, dur, sig, prob, conf,
-    time: new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit',second:'2-digit'})
-  });
+  histList.unshift({pair,tf,dur,sig,prob,conf,time:new Date().toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
   document.getElementById('hist').style.display='block';
-  document.getElementById('hist-list').innerHTML = histList.slice(0,8).map(h=>`
+  document.getElementById('hist-list').innerHTML=histList.slice(0,8).map(h=>`
     <div class="hi">
-      <span class="hi-pair">${h.pair.split('/')[0]}/${h.pair.split('/')[1]?.split(' ')[0]||''}</span>
+      <span class="hi-pair">${h.pair.split('/')[0]}/${(h.pair.split('/')[1]||'').split(' ')[0]}</span>
       <span class="hi-sig ${h.sig==='CALL'?'call':h.sig==='PUT'?'put':'wait'}">${h.sig==='CALL'?'▲ CALL':h.sig==='PUT'?'▼ PUT':'⏸ WAIT'}</span>
       <span class="hi-conf">${h.prob}% [${h.conf}]</span>
       <span class="hi-time">${h.dur}s · ${h.time}</span>
     </div>`).join('');
 }
 
-// ===== TIMER =====
 function startTimer(total){
   clearInterval(timerInterval);
   let rem=total;
   const fill=document.getElementById('timer-fill');
   const num=document.getElementById('timer-num');
   function tick(){
-    const pct=(rem/total)*100;
-    fill.style.width=pct+'%';
-    const m=Math.floor(rem/60), s=rem%60;
+    fill.style.width=((rem/total)*100)+'%';
+    const m=Math.floor(rem/60),s=rem%60;
     num.textContent=`${m}:${s.toString().padStart(2,'0')} remaining`;
     if(rem<=0){
-      clearInterval(timerInterval); tradeActive=false;
+      clearInterval(timerInterval);tradeActive=false;
       num.textContent='Khatam!';
-      setTimeout(()=>{
-        document.getElementById('expired').classList.add('on');
-        document.getElementById('abtn').disabled=false;
-      }, 400);
+      setTimeout(()=>{document.getElementById('expired').classList.add('on');document.getElementById('abtn').disabled=false;},400);
       return;
     }
     rem--;
   }
-  tick(); timerInterval=setInterval(tick,1000);
+  tick();timerInterval=setInterval(tick,1000);
 }
 
 function resetForNew(){
